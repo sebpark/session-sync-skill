@@ -1,0 +1,43 @@
+Gmail Configuration Required for session-sync
+=============================================
+
+The session-sync skill uses Gmail SMTP to send session state emails.
+You need a Gmail App Password (not your regular Gmail password).
+
+Setup Steps:
+
+1. Enable 2-Step Verification on your Google Account:
+   - Go to: https://myaccount.google.com/security
+   - Scroll to "2-Step Verification"
+   - Follow the setup process
+
+2. Create Gmail App Password:
+   - Visit: https://myaccount.google.com/apppasswords
+   - App name: "Claude Code Session Sync" (or any name)
+   - Click "Create"
+   - Copy the 16-character password (e.g., "abcd efgh ijkl mnop")
+
+3. Configure session-sync:
+   The skill will prompt you for:
+   - Your Gmail address (the account sending emails)
+   - The 16-character app password from step 2
+
+   These will be securely stored in:
+   ~/.claude/skills/session-sync/config.json
+   (File permissions set to 600 - only you can read it)
+
+4. Test the configuration:
+   Run: /session-sync
+   Enter your email address and app password when prompted
+   Send a test sync to yourself
+
+Security Notes:
+- App passwords are safer than your regular Gmail password
+- They can be revoked anytime at: https://myaccount.google.com/apppasswords
+- The config.json file is only readable by you (chmod 600)
+- Never commit config.json to git or share it publicly
+
+Troubleshooting:
+- "Authentication failed": Verify 2-Step Verification is enabled
+- "Invalid credentials": Generate a new app password
+- "Connection refused": Check your internet connection

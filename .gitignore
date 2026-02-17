@@ -1,0 +1,30 @@
+# Session-Sync Skill .gitignore
+
+# NEVER commit the actual config.json with credentials
+config.json
+
+# Temporary files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Test files
+/tmp/
+test-*.md
